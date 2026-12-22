@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Proofs.Degree
+public import USOsuperpolynomial.Proofs.Degree
 
 /-! Theorem 2 (`thm:main`) from Theorem 3 (`thm:degree`) with `θ = 0`, as in
 the paper's proof: the claim for deterministic algorithms (`det_claim`), then
@@ -9,7 +9,7 @@ over the choice of the USO. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 open Real Filter
@@ -125,4 +125,4 @@ theorem sink_query_omega_main :
   rw [e]
   nlinarith [exp_pos (1 / 60 * (log (n : ℝ)) ^ 2)]
 
-end SuperpolyUSO
+end USOsuperpolynomial

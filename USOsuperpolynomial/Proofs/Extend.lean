@@ -1,12 +1,12 @@
 module
 
-public import SuperpolyUSO.Proofs.Family
+public import USOsuperpolynomial.Proofs.Family
 
 /-! Observation 4: adding coordinates with preferred bits stays in the family. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -62,4 +62,4 @@ theorem CFR.extend {I : Finset ι} {P : CertPair ι} (hP : CFR I P) (J : Finset 
     rw [this]
     exact CFR.replace u (hE.trans Finset.subset_union_left) hA' hc' hB'
 
-end SuperpolyUSO
+end USOsuperpolynomial

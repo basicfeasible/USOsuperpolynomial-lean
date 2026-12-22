@@ -24,7 +24,7 @@ see "Lemma 13" below.
 
 To trust Theorem 2 as stated in Lean, read
 
-* the statement [`Paper.main_theorem`](../SuperpolyUSO/PaperMainTheorem.lean#L35) (6 lines), and
+* the statement [`Paper.main_theorem`](../USOsuperpolynomial/PaperMainTheorem.lean#L35) (6 lines), and
 * the definitions it depends on: `Defs/Cube.lean` (69 lines), `Defs/Query.lean`
   (49 lines), `Defs/Probability.lean` (36 lines).
 
@@ -65,19 +65,19 @@ follows the prose proof line by line.
 
 | Paper result | Lean declarations | Checked content |
 |---|---|---|
-| Theorem 2 (`thm:main`) | [`Paper.main_theorem`](../SuperpolyUSO/PaperMainTheorem.lean#L35), [`sink_query_omega`](../SuperpolyUSO/MainResults.lean#L57), [`sink_query`](../SuperpolyUSO/MainResults.lean#L46) | There are `c > 0` and `n₀` with expected number of queries at least `exp(c (log n)²)` for `n ≥ n₀`; explicit form `exp((log n)²/30)/2`. |
-| Theorem 3 (`thm:degree`) | [`degree`](../SuperpolyUSO/MainResults.lean#L70) | For `0 ≤ θ < 1` and `n ≥ n₀`: a distribution on acyclic USOs such that every deterministic algorithm queries a vertex of outdegree at most `n^θ` within its first `exp((1-θ)/30 · (log n)²)` queries with probability at most `exp(-(log n)²)`. |
-| Definition 4 (`def:family`) | [`CFR`](../SuperpolyUSO/Defs/CertifiedFamily.lean), [`cfr_supported`](../SuperpolyUSO/MainResults.lean#L86), [`cfr_cert_symm`](../SuperpolyUSO/MainResults.lean#L94) | The inductive family; well-definedness of the ambient-coordinate encoding. |
-| Paragraph after Definition 4 | [`cfr_isUSOOn`](../SuperpolyUSO/MainResults.lean#L101), [`cfr_acyclic`](../SuperpolyUSO/MainResults.lean#L106), [`isUSOOn_univ`](../SuperpolyUSO/MainResults.lean#L110) | Every member of `R(I)` is an acyclic USO of `Q_I`. Proved, not assumed. |
-| Observation 5 (`obs:extend`) | [`extend_mem`](../SuperpolyUSO/MainResults.lean#L117) | The extension by a set `J` of coordinates towards `v` is in `R(I ∪ J)`. |
-| Lemma 6 (`lem:place-faces`) | [`place_faces`](../SuperpolyUSO/MainResults.lean#L127) | Both properties, for a list of faces through `v`. |
-| Proposition 7 (`lem:amplify`) | [`amplify`](../SuperpolyUSO/MainResults.lean#L144) | `(q, p, ad - 2√n)`-hard for all sizes `1 ≤ d ≤ n` implies `(mq, n²p, ad/8 - 2√n)`-hard, for `n ≥ 3`, `m = ⌊n^{1/4}⌋`, `a ∈ (0,1]`, `1/a ∈ ℕ`, `q n e^{-m/12} ≤ p`. |
-| Definition 8, Algorithm 1 | [`Tree`, `Tree.Valid`, `Tree.pair`](../SuperpolyUSO/Defs/Construction.lean) | Outcomes of the coordinate tree and of `SampleUSO`; the certified USO `B_u`. |
-| Observation 9 (`obs:well-defined`) | [`construct_mem`](../SuperpolyUSO/MainResults.lean#L165) | `B_u ∈ R(I^u)` for every valid outcome. |
-| Definition 10 (`def:route-tree`) | [`Tree.next`, `Tree.routeNode`, `Tree.routeLength`](../SuperpolyUSO/Defs/Construction.lean) | Route of a vertex and its length. |
-| Lemma 11 (`lem:node-pair`) | [`node_pair_far`](../SuperpolyUSO/MainResults.lean#L173), [`node_pair_close`](../SuperpolyUSO/MainResults.lean#L188), [`route_answer`](../SuperpolyUSO/MainResults.lean#L206), [`route_answer_node`](../SuperpolyUSO/MainResults.lean#L219) | Statements 1 and 2; the last two sentences (the answer depends only on the random choices along the route). |
-| Lemma 12 (`lem:route-tree`) | [`route_tree`](../SuperpolyUSO/MainResults.lean#L232), [`route_short`](../SuperpolyUSO/MainResults.lean#L243) | The inequality along the route; more than `ad/8 - 2√n` certified outgoing edges if the route is shorter than `m`. |
-| Lemma 13 (`lem:amp-reaching-depth`) | [`deep_queries`](../SuperpolyUSO/MainResults.lean#L257) | Probability at most `2p(1+mn)` of a query with route of length `m` among the first `mq` queries. |
+| Theorem 2 (`thm:main`) | [`Paper.main_theorem`](../USOsuperpolynomial/PaperMainTheorem.lean#L35), [`sink_query_omega`](../USOsuperpolynomial/MainResults.lean#L57), [`sink_query`](../USOsuperpolynomial/MainResults.lean#L46) | There are `c > 0` and `n₀` with expected number of queries at least `exp(c (log n)²)` for `n ≥ n₀`; explicit form `exp((log n)²/30)/2`. |
+| Theorem 3 (`thm:degree`) | [`degree`](../USOsuperpolynomial/MainResults.lean#L70) | For `0 ≤ θ < 1` and `n ≥ n₀`: a distribution on acyclic USOs such that every deterministic algorithm queries a vertex of outdegree at most `n^θ` within its first `exp((1-θ)/30 · (log n)²)` queries with probability at most `exp(-(log n)²)`. |
+| Definition 4 (`def:family`) | [`CFR`](../USOsuperpolynomial/Defs/CertifiedFamily.lean), [`cfr_supported`](../USOsuperpolynomial/MainResults.lean#L86), [`cfr_cert_symm`](../USOsuperpolynomial/MainResults.lean#L94) | The inductive family; well-definedness of the ambient-coordinate encoding. |
+| Paragraph after Definition 4 | [`cfr_isUSOOn`](../USOsuperpolynomial/MainResults.lean#L101), [`cfr_acyclic`](../USOsuperpolynomial/MainResults.lean#L106), [`isUSOOn_univ`](../USOsuperpolynomial/MainResults.lean#L110) | Every member of `R(I)` is an acyclic USO of `Q_I`. Proved, not assumed. |
+| Observation 5 (`obs:extend`) | [`extend_mem`](../USOsuperpolynomial/MainResults.lean#L117) | The extension by a set `J` of coordinates towards `v` is in `R(I ∪ J)`. |
+| Lemma 6 (`lem:place-faces`) | [`place_faces`](../USOsuperpolynomial/MainResults.lean#L127) | Both properties, for a list of faces through `v`. |
+| Proposition 7 (`lem:amplify`) | [`amplify`](../USOsuperpolynomial/MainResults.lean#L144) | `(q, p, ad - 2√n)`-hard for all sizes `1 ≤ d ≤ n` implies `(mq, n²p, ad/8 - 2√n)`-hard, for `n ≥ 3`, `m = ⌊n^{1/4}⌋`, `a ∈ (0,1]`, `1/a ∈ ℕ`, `q n e^{-m/12} ≤ p`. |
+| Definition 8, Algorithm 1 | [`Tree`, `Tree.Valid`, `Tree.pair`](../USOsuperpolynomial/Defs/Construction.lean) | Outcomes of the coordinate tree and of `SampleUSO`; the certified USO `B_u`. |
+| Observation 9 (`obs:well-defined`) | [`construct_mem`](../USOsuperpolynomial/MainResults.lean#L165) | `B_u ∈ R(I^u)` for every valid outcome. |
+| Definition 10 (`def:route-tree`) | [`Tree.next`, `Tree.routeNode`, `Tree.routeLength`](../USOsuperpolynomial/Defs/Construction.lean) | Route of a vertex and its length. |
+| Lemma 11 (`lem:node-pair`) | [`node_pair_far`](../USOsuperpolynomial/MainResults.lean#L173), [`node_pair_close`](../USOsuperpolynomial/MainResults.lean#L188), [`route_answer`](../USOsuperpolynomial/MainResults.lean#L206), [`route_answer_node`](../USOsuperpolynomial/MainResults.lean#L219) | Statements 1 and 2; the last two sentences (the answer depends only on the random choices along the route). |
+| Lemma 12 (`lem:route-tree`) | [`route_tree`](../USOsuperpolynomial/MainResults.lean#L232), [`route_short`](../USOsuperpolynomial/MainResults.lean#L243) | The inequality along the route; more than `ad/8 - 2√n` certified outgoing edges if the route is shorter than `m`. |
+| Lemma 13 (`lem:amp-reaching-depth`) | [`deep_queries`](../USOsuperpolynomial/MainResults.lean#L257) | Probability at most `2p(1+mn)` of a query with route of length `m` among the first `mq` queries. |
 
 ## Assumptions and conventions
 
@@ -118,7 +118,7 @@ follows the prose proof line by line.
 
 ## Lemma 13: how the formal proof is organized
 
-Entry points: [`deep_queries`](../SuperpolyUSO/MainResults.lean#L257) and `deep_query`
+Entry points: [`deep_queries`](../USOsuperpolynomial/MainResults.lean#L257) and `deep_query`
 in `Proofs/Amplify.lean`, with `Proofs/Sampling.lean` and `Proofs/Player.lean`.
 
 * **The distribution** is `sampT` (outcome trees) and `samp` (the certified USO
@@ -165,7 +165,7 @@ in `Proofs/Amplify.lean`, with `Proofs/Sampling.lean` and `Proofs/Player.lean`.
 
 | Command | Purpose |
 |---|---|
-| `lake build` | Compiles every module (all are imported from `SuperpolyUSO.lean`). |
+| `lake build` | Compiles every module (all are imported from `USOsuperpolynomial.lean`). |
 | `grep` for `sorry` | No `sorry` in the sources. |
 | `lake env lean scripts/CheckAxioms.lean` | Every declaration owned by a project module uses only `propext`, `Classical.choice`, `Quot.sound`. |
 | `lake env lean scripts/CheckPaperPath.lean` | (a) The dependencies in the table above occur in the proof terms. (b) The type of `Paper.main_theorem` reaches only `Defs/Cube`, `Defs/Query`, `Defs/Probability`. |

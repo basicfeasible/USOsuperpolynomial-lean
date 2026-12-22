@@ -1,10 +1,10 @@
 module
 
-public import SuperpolyUSO.Proofs.Sampling
-public import SuperpolyUSO.Proofs.Player
-public import SuperpolyUSO.Proofs.Route
-public import SuperpolyUSO.Proofs.Estimates
-public import SuperpolyUSO.Defs.Hardness
+public import USOsuperpolynomial.Proofs.Sampling
+public import USOsuperpolynomial.Proofs.Player
+public import USOsuperpolynomial.Proofs.Route
+public import USOsuperpolynomial.Proofs.Estimates
+public import USOsuperpolynomial.Defs.Hardness
 
 /-! Proposition 7 (`lem:amplify`) and Lemma 13 (`lem:amp-reaching-depth`).
 
@@ -34,7 +34,7 @@ consistency of the node. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 open Finset CertPair
@@ -1155,4 +1155,4 @@ theorem amplify_claim : AmplifyClaim ι := by
   choose H hH using hex
   exact ⟨_, amplify_samp ⟨n, a⟩ ⟨hn, ha, ha1, hinv⟩ q pr hp H hH I hIn⟩
 
-end SuperpolyUSO
+end USOsuperpolynomial

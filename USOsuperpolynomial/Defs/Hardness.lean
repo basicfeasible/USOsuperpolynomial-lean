@@ -1,8 +1,8 @@
 module
 
-public import SuperpolyUSO.Defs.CertifiedFamily
-public import SuperpolyUSO.Defs.Query
-public import SuperpolyUSO.Defs.Probability
+public import USOsuperpolynomial.Defs.CertifiedFamily
+public import USOsuperpolynomial.Defs.Query
+public import USOsuperpolynomial.Defs.Probability
 
 /-!
 # Hard distributions
@@ -24,7 +24,7 @@ public import SuperpolyUSO.Defs.Probability
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 
@@ -38,4 +38,4 @@ def IsHard (I : Finset ι) (μ : PMF (CertPair ι)) (q : ℕ) (p t : ℝ) : Prop
   ∀ S : Strategy ι,
     Prob μ (fun P => ∃ k < q, ((P.certCount (query S P.out k) : ℕ) : ℝ) ≤ t) ≤ ENNReal.ofReal p
 
-end SuperpolyUSO
+end USOsuperpolynomial

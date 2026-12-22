@@ -1,7 +1,7 @@
 module
 
-public import SuperpolyUSO.Proofs.Sink
-public import SuperpolyUSO.Defs.Hardness
+public import USOsuperpolynomial.Proofs.Sink
+public import USOsuperpolynomial.Defs.Hardness
 
 /-!
 # Catalog of the paper's statements
@@ -31,7 +31,7 @@ in terms of `Defs/` only and refers to its proof in `Proofs/`.
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 open Real
@@ -59,7 +59,7 @@ theorem sink_query_omega :
       ∃ s : Outmap (Fin n), IsUSO s ∧ IsAcyclic s ∧
         ENNReal.ofReal (exp (c * (log n) ^ 2))
           ≤ Expect ν (fun S => ((sinkTime S s : ℕ∞) : ℝ≥0∞)) :=
-  SuperpolyUSO.sink_query_omega_main
+  USOsuperpolynomial.sink_query_omega_main
 
 /-- Theorem 3 (`thm:degree`): for every fixed `0 ≤ θ < 1` and all sufficiently
 large `n` there is a distribution `μ` on acyclic USOs of the `n`-cube such that
@@ -267,4 +267,4 @@ theorem deep_queries [Fintype ι] (p : Params) (hn : 3 ≤ p.n) (ha : 0 < p.a) (
           ENNReal.ofReal (2 * pr * (1 + (p.m : ℝ) * p.n)) :=
   deep_query_exists p ⟨hn, ha, ha1, hinv⟩ q pr hpr hyp I hIn
 
-end SuperpolyUSO
+end USOsuperpolynomial

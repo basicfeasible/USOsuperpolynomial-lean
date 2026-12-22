@@ -1,4 +1,4 @@
-import SuperpolyUSO
+import USOsuperpolynomial
 import Lean.Util.FoldConsts
 
 /-!
@@ -18,85 +18,85 @@ open Lean Elab Command in
 run_cmd do
   let checks : Array (Name × Array Name) := #[
     -- Theorem 2 from Theorem 3
-    (``SuperpolyUSO.Paper.main_theorem, #[``SuperpolyUSO.PaperPath.theorem2]),
-    (``SuperpolyUSO.PaperPath.theorem2, #[``SuperpolyUSO.sink_query_omega_main]),
-    (``SuperpolyUSO.sink_query_omega_main, #[``SuperpolyUSO.sink_query_main]),
-    (``SuperpolyUSO.sink_query_main,
-      #[``SuperpolyUSO.det_claim, ``SuperpolyUSO.expect_comm,
-        ``SuperpolyUSO.exists_of_lt_expect]),
-    (``SuperpolyUSO.det_claim,
-      #[``SuperpolyUSO.degree_main, ``SuperpolyUSO.markov, ``SuperpolyUSO.le_sinkTime]),
+    (``USOsuperpolynomial.Paper.main_theorem, #[``USOsuperpolynomial.PaperPath.theorem2]),
+    (``USOsuperpolynomial.PaperPath.theorem2, #[``USOsuperpolynomial.sink_query_omega_main]),
+    (``USOsuperpolynomial.sink_query_omega_main, #[``USOsuperpolynomial.sink_query_main]),
+    (``USOsuperpolynomial.sink_query_main,
+      #[``USOsuperpolynomial.det_claim, ``USOsuperpolynomial.expect_comm,
+        ``USOsuperpolynomial.exists_of_lt_expect]),
+    (``USOsuperpolynomial.det_claim,
+      #[``USOsuperpolynomial.degree_main, ``USOsuperpolynomial.markov, ``USOsuperpolynomial.le_sinkTime]),
     -- Theorem 3 from Proposition 7
-    (``SuperpolyUSO.PaperPath.theorem3, #[``SuperpolyUSO.degree_main]),
-    (``SuperpolyUSO.degree_main,
-      #[``SuperpolyUSO.hard_levels, ``SuperpolyUSO.cutoff_gt, ``SuperpolyUSO.budget,
-        ``SuperpolyUSO.prob_final]),
-    (``SuperpolyUSO.hard_levels, #[``SuperpolyUSO.base_hard, ``SuperpolyUSO.amplify_samp]),
-    (``SuperpolyUSO.base_hard, #[``SuperpolyUSO.base_count, ``SuperpolyUSO.base_const]),
+    (``USOsuperpolynomial.PaperPath.theorem3, #[``USOsuperpolynomial.degree_main]),
+    (``USOsuperpolynomial.degree_main,
+      #[``USOsuperpolynomial.hard_levels, ``USOsuperpolynomial.cutoff_gt, ``USOsuperpolynomial.budget,
+        ``USOsuperpolynomial.prob_final]),
+    (``USOsuperpolynomial.hard_levels, #[``USOsuperpolynomial.base_hard, ``USOsuperpolynomial.amplify_samp]),
+    (``USOsuperpolynomial.base_hard, #[``USOsuperpolynomial.base_count, ``USOsuperpolynomial.base_const]),
     -- Proposition 7 from Lemmas 12 and 13
-    (``SuperpolyUSO.amplify, #[``SuperpolyUSO.amplify_claim]),
-    (``SuperpolyUSO.amplify_claim, #[``SuperpolyUSO.amplify_samp]),
-    (``SuperpolyUSO.PaperPath.proposition7, #[``SuperpolyUSO.amplify_samp]),
-    (``SuperpolyUSO.amplify_samp,
-      #[``SuperpolyUSO.Tree.route_short, ``SuperpolyUSO.deep_query,
-        ``SuperpolyUSO.Tree.route_le, ``SuperpolyUSO.sampT_valid, ``SuperpolyUSO.samp_cfr,
-        ``SuperpolyUSO.two_mul_le_sq]),
+    (``USOsuperpolynomial.amplify, #[``USOsuperpolynomial.amplify_claim]),
+    (``USOsuperpolynomial.amplify_claim, #[``USOsuperpolynomial.amplify_samp]),
+    (``USOsuperpolynomial.PaperPath.proposition7, #[``USOsuperpolynomial.amplify_samp]),
+    (``USOsuperpolynomial.amplify_samp,
+      #[``USOsuperpolynomial.Tree.route_short, ``USOsuperpolynomial.deep_query,
+        ``USOsuperpolynomial.Tree.route_le, ``USOsuperpolynomial.sampT_valid, ``USOsuperpolynomial.samp_cfr,
+        ``USOsuperpolynomial.two_mul_le_sq]),
     -- Lemma 12 from Lemma 11
-    (``SuperpolyUSO.route_short, #[``SuperpolyUSO.Tree.route_short]),
-    (``SuperpolyUSO.route_tree, #[``SuperpolyUSO.Tree.route_tree]),
-    (``SuperpolyUSO.Tree.route_short,
-      #[``SuperpolyUSO.Tree.route_tree, ``SuperpolyUSO.Tree.routeNode_last,
-        ``SuperpolyUSO.Tree.node_far]),
-    (``SuperpolyUSO.Tree.route_tree, #[``SuperpolyUSO.Tree.next_cert]),
-    (``SuperpolyUSO.Tree.next_cert, #[``SuperpolyUSO.Tree.node_close]),
+    (``USOsuperpolynomial.route_short, #[``USOsuperpolynomial.Tree.route_short]),
+    (``USOsuperpolynomial.route_tree, #[``USOsuperpolynomial.Tree.route_tree]),
+    (``USOsuperpolynomial.Tree.route_short,
+      #[``USOsuperpolynomial.Tree.route_tree, ``USOsuperpolynomial.Tree.routeNode_last,
+        ``USOsuperpolynomial.Tree.node_far]),
+    (``USOsuperpolynomial.Tree.route_tree, #[``USOsuperpolynomial.Tree.next_cert]),
+    (``USOsuperpolynomial.Tree.next_cert, #[``USOsuperpolynomial.Tree.node_close]),
     -- Lemma 11
-    (``SuperpolyUSO.node_pair_far, #[``SuperpolyUSO.Tree.node_far]),
-    (``SuperpolyUSO.node_pair_close, #[``SuperpolyUSO.Tree.node_close]),
-    (``SuperpolyUSO.route_answer, #[``SuperpolyUSO.Tree.route_answer]),
-    (``SuperpolyUSO.route_answer_node, #[``SuperpolyUSO.Tree.route_answer_node]),
-    (``SuperpolyUSO.Tree.route_answer,
-      #[``SuperpolyUSO.Tree.out_eq_of_sameChoices, ``SuperpolyUSO.Tree.routeNode_last]),
-    (``SuperpolyUSO.Tree.route_answer_node, #[``SuperpolyUSO.Tree.out_eq_of_sameChoices]),
-    (``SuperpolyUSO.Tree.out_eq_of_sameChoices,
-      #[``SuperpolyUSO.Tree.node_close, ``SuperpolyUSO.Tree.node_far]),
-    (``SuperpolyUSO.Tree.node_far,
-      #[``SuperpolyUSO.nodePair_far, ``SuperpolyUSO.count_far]),
-    (``SuperpolyUSO.Tree.node_close,
-      #[``SuperpolyUSO.nodePair_close, ``SuperpolyUSO.count_close]),
+    (``USOsuperpolynomial.node_pair_far, #[``USOsuperpolynomial.Tree.node_far]),
+    (``USOsuperpolynomial.node_pair_close, #[``USOsuperpolynomial.Tree.node_close]),
+    (``USOsuperpolynomial.route_answer, #[``USOsuperpolynomial.Tree.route_answer]),
+    (``USOsuperpolynomial.route_answer_node, #[``USOsuperpolynomial.Tree.route_answer_node]),
+    (``USOsuperpolynomial.Tree.route_answer,
+      #[``USOsuperpolynomial.Tree.out_eq_of_sameChoices, ``USOsuperpolynomial.Tree.routeNode_last]),
+    (``USOsuperpolynomial.Tree.route_answer_node, #[``USOsuperpolynomial.Tree.out_eq_of_sameChoices]),
+    (``USOsuperpolynomial.Tree.out_eq_of_sameChoices,
+      #[``USOsuperpolynomial.Tree.node_close, ``USOsuperpolynomial.Tree.node_far]),
+    (``USOsuperpolynomial.Tree.node_far,
+      #[``USOsuperpolynomial.nodePair_far, ``USOsuperpolynomial.count_far]),
+    (``USOsuperpolynomial.Tree.node_close,
+      #[``USOsuperpolynomial.nodePair_close, ``USOsuperpolynomial.count_close]),
     -- Lemma 13
-    (``SuperpolyUSO.deep_queries, #[``SuperpolyUSO.deep_query_exists]),
-    (``SuperpolyUSO.deep_query_exists,
-      #[``SuperpolyUSO.deep_query, ``SuperpolyUSO.sampT_valid]),
-    (``SuperpolyUSO.deep_query, #[``SuperpolyUSO.claim, ``SuperpolyUSO.go_strategy]),
-    (``SuperpolyUSO.claim, #[``SuperpolyUSO.claim_node]),
-    (``SuperpolyUSO.claim_node, #[``SuperpolyUSO.node_step, ``SuperpolyUSO.root_fail]),
-    (``SuperpolyUSO.root_fail, #[``SuperpolyUSO.block_prob, ``SuperpolyUSO.seqBlocks_support]),
-    (``SuperpolyUSO.block_prob,
-      #[``SuperpolyUSO.seqBlocks_marginal, ``SuperpolyUSO.vertex_count,
-        ``SuperpolyUSO.subset_exp]),
-    (``SuperpolyUSO.vertex_count, #[``SuperpolyUSO.sum_vertex_pow]),
-    (``SuperpolyUSO.subset_exp, #[``SuperpolyUSO.subset_moment]),
-    (``SuperpolyUSO.node_step,
-      #[``SuperpolyUSO.nodeT_deep, ``SuperpolyUSO.node_sim, ``SuperpolyUSO.node_sum,
-        ``SuperpolyUSO.W_sum, ``SuperpolyUSO.kappa_coord]),
-    (``SuperpolyUSO.node_sum, #[``SuperpolyUSO.go_prefix, ``SuperpolyUSO.node_good]),
-    (``SuperpolyUSO.node_sim, #[``SuperpolyUSO.sim_trace]),
-    (``SuperpolyUSO.node_good, #[``SuperpolyUSO.place_spec, ``SuperpolyUSO.node_far]),
-    (``SuperpolyUSO.place_spec, #[``SuperpolyUSO.place_faces_strong]),
+    (``USOsuperpolynomial.deep_queries, #[``USOsuperpolynomial.deep_query_exists]),
+    (``USOsuperpolynomial.deep_query_exists,
+      #[``USOsuperpolynomial.deep_query, ``USOsuperpolynomial.sampT_valid]),
+    (``USOsuperpolynomial.deep_query, #[``USOsuperpolynomial.claim, ``USOsuperpolynomial.go_strategy]),
+    (``USOsuperpolynomial.claim, #[``USOsuperpolynomial.claim_node]),
+    (``USOsuperpolynomial.claim_node, #[``USOsuperpolynomial.node_step, ``USOsuperpolynomial.root_fail]),
+    (``USOsuperpolynomial.root_fail, #[``USOsuperpolynomial.block_prob, ``USOsuperpolynomial.seqBlocks_support]),
+    (``USOsuperpolynomial.block_prob,
+      #[``USOsuperpolynomial.seqBlocks_marginal, ``USOsuperpolynomial.vertex_count,
+        ``USOsuperpolynomial.subset_exp]),
+    (``USOsuperpolynomial.vertex_count, #[``USOsuperpolynomial.sum_vertex_pow]),
+    (``USOsuperpolynomial.subset_exp, #[``USOsuperpolynomial.subset_moment]),
+    (``USOsuperpolynomial.node_step,
+      #[``USOsuperpolynomial.nodeT_deep, ``USOsuperpolynomial.node_sim, ``USOsuperpolynomial.node_sum,
+        ``USOsuperpolynomial.W_sum, ``USOsuperpolynomial.kappa_coord]),
+    (``USOsuperpolynomial.node_sum, #[``USOsuperpolynomial.go_prefix, ``USOsuperpolynomial.node_good]),
+    (``USOsuperpolynomial.node_sim, #[``USOsuperpolynomial.sim_trace]),
+    (``USOsuperpolynomial.node_good, #[``USOsuperpolynomial.place_spec, ``USOsuperpolynomial.node_far]),
+    (``USOsuperpolynomial.place_spec, #[``USOsuperpolynomial.place_faces_strong]),
     -- the constructed certified USOs are in the family
-    (``SuperpolyUSO.samp_cfr, #[``SuperpolyUSO.sampT_cfr]),
-    (``SuperpolyUSO.sampT_cfr, #[``SuperpolyUSO.nodePair_cfr]),
-    (``SuperpolyUSO.sampT_valid, #[``SuperpolyUSO.node_hyp, ``SuperpolyUSO.prod_support]),
-    (``SuperpolyUSO.construct_mem, #[``SuperpolyUSO.Tree.pair_cfr]),
-    (``SuperpolyUSO.Tree.pair_cfr, #[``SuperpolyUSO.nodePair_cfr]),
-    (``SuperpolyUSO.Inv.step, #[``SuperpolyUSO.CFR.extend]),
-    (``SuperpolyUSO.extend_mem, #[``SuperpolyUSO.CFR.extend]),
+    (``USOsuperpolynomial.samp_cfr, #[``USOsuperpolynomial.sampT_cfr]),
+    (``USOsuperpolynomial.sampT_cfr, #[``USOsuperpolynomial.nodePair_cfr]),
+    (``USOsuperpolynomial.sampT_valid, #[``USOsuperpolynomial.node_hyp, ``USOsuperpolynomial.prod_support]),
+    (``USOsuperpolynomial.construct_mem, #[``USOsuperpolynomial.Tree.pair_cfr]),
+    (``USOsuperpolynomial.Tree.pair_cfr, #[``USOsuperpolynomial.nodePair_cfr]),
+    (``USOsuperpolynomial.Inv.step, #[``USOsuperpolynomial.CFR.extend]),
+    (``USOsuperpolynomial.extend_mem, #[``USOsuperpolynomial.CFR.extend]),
     -- Lemma 6 and Definition 4
-    (``SuperpolyUSO.place_faces, #[``SuperpolyUSO.place_faces_strong]),
-    (``SuperpolyUSO.place_faces_strong, #[``SuperpolyUSO.placed_single]),
-    (``SuperpolyUSO.placed_single, #[``SuperpolyUSO.conflict_step]),
-    (``SuperpolyUSO.CFR.good,
-      #[``SuperpolyUSO.good_uniform, ``SuperpolyUSO.good_replace])]
+    (``USOsuperpolynomial.place_faces, #[``USOsuperpolynomial.place_faces_strong]),
+    (``USOsuperpolynomial.place_faces_strong, #[``USOsuperpolynomial.placed_single]),
+    (``USOsuperpolynomial.placed_single, #[``USOsuperpolynomial.conflict_step]),
+    (``USOsuperpolynomial.CFR.good,
+      #[``USOsuperpolynomial.good_uniform, ``USOsuperpolynomial.good_replace])]
   for (decl, required) in checks do
     let info ← getConstInfo decl
     let some proof := info.value? (allowOpaque := true) | throwError "No proof body for {decl}"
@@ -120,9 +120,9 @@ run_cmd do
     logInfo m!"Verified paper steps in {decl}"
   -- Follow project definitions reachable from the theorem TYPE, not its proof.
   let env ← getEnv
-  let root ← getConstInfo ``SuperpolyUSO.Paper.main_theorem
-  let allowed : Array Name := #[`SuperpolyUSO.Defs.Cube, `SuperpolyUSO.Defs.Query,
-    `SuperpolyUSO.Defs.Probability]
+  let root ← getConstInfo ``USOsuperpolynomial.Paper.main_theorem
+  let allowed : Array Name := #[`USOsuperpolynomial.Defs.Cube, `USOsuperpolynomial.Defs.Query,
+    `USOsuperpolynomial.Defs.Probability]
   let mut pending := root.type.getUsedConstants
   let mut seen : NameSet := {}
   while !pending.isEmpty do
@@ -132,7 +132,7 @@ run_cmd do
     seen := seen.insert name
     if let some index := env.getModuleIdxFor? name then
       let owner := env.header.moduleNames[index]!
-      if owner.toString.startsWith "SuperpolyUSO." then
+      if owner.toString.startsWith "USOsuperpolynomial." then
         unless allowed.contains owner do
           throwError "Theorem 2 statement reaches {name} from extra module {owner}"
         let info ← getConstInfo name

@@ -1,12 +1,12 @@
 module
 
-public import SuperpolyUSO.Defs.CertifiedFamily
+public import USOsuperpolynomial.Defs.CertifiedFamily
 
 /-! Elementary facts about `flip`, faces and the replacement operation. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -108,4 +108,4 @@ theorem head_eq_of_not_out {v : Vertex ι} (he : x i = v i) (ho : P.out x i = fa
 
 end CertPair
 
-end SuperpolyUSO
+end USOsuperpolynomial

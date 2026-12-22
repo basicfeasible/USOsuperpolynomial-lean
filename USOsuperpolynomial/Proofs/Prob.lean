@@ -1,12 +1,12 @@
 module
 
-public import SuperpolyUSO.Defs.Probability
+public import USOsuperpolynomial.Defs.Probability
 
 /-! Elementary facts about `Prob`, `Expect` and `indep`. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 
@@ -177,4 +177,4 @@ theorem prob_unif_le [Fintype α] [Nonempty α] (E : α → Prop) [DecidablePred
     ← ENNReal.ofReal_mul hr]
   exact ENNReal.ofReal_le_ofReal h
 
-end SuperpolyUSO
+end USOsuperpolynomial

@@ -1,8 +1,8 @@
 module
 
-public import SuperpolyUSO.Proofs.Extend
-public import SuperpolyUSO.Proofs.PlaceFaces
-public import SuperpolyUSO.Defs.Construction
+public import USOsuperpolynomial.Proofs.Extend
+public import USOsuperpolynomial.Proofs.PlaceFaces
+public import USOsuperpolynomial.Defs.Construction
 
 /-! One non-leaf node of the construction: the replacement loop of lines 7–11
 of Algorithm 1.
@@ -15,7 +15,7 @@ point toward `v`, and the other edges are those of child `j`). -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -267,4 +267,4 @@ theorem nodePair_far {x : Vertex ι} (hx : ∀ j < g, ¬IsClose m v (D j) x) :
 
 end Derived
 
-end SuperpolyUSO
+end USOsuperpolynomial

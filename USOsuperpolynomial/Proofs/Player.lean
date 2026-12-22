@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Defs.Query
+public import USOsuperpolynomial.Defs.Query
 
 /-! Query players that may stop, their traces, and the simulation argument used
 in the proof of Lemma 6: the queries of a player that fall into one child of a
@@ -8,7 +8,7 @@ node are the trace of a derived player interacting with that child alone. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open Finset
 
@@ -221,4 +221,4 @@ theorem potential_le (t : ℕ → ℕ) (g n q c T : ℕ) (hq : 1 ≤ q) (hg : g 
     have := hsub g
     omega
 
-end SuperpolyUSO
+end USOsuperpolynomial

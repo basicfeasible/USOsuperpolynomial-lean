@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Proofs.PaperPath
+public import USOsuperpolynomial.Proofs.PaperPath
 
 /-!
 # Theorem 2 (`thm:main`)
@@ -22,7 +22,7 @@ To read the statement you need
 
 @[expose] public section
 
-namespace SuperpolyUSO.Paper
+namespace USOsuperpolynomial.Paper
 
 open scoped ENNReal
 open Real
@@ -39,4 +39,4 @@ theorem main_theorem :
           ≤ Expect ν (fun S => ((sinkTime S s : ℕ∞) : ℝ≥0∞)) :=
   PaperPath.theorem2
 
-end SuperpolyUSO.Paper
+end USOsuperpolynomial.Paper

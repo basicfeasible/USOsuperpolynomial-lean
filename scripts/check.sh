@@ -22,7 +22,7 @@ run_check() {
 }
 
 no_sorry() {
-  if grep -rn --include='*.lean' -w 'sorry' SuperpolyUSO SuperpolyUSO.lean; then
+  if grep -rn --include='*.lean' -w 'sorry' USOsuperpolynomial USOsuperpolynomial.lean; then
     return 1
   fi
 }

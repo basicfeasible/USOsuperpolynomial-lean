@@ -1,4 +1,4 @@
-# SuperpolyUSO
+# USOsuperpolynomial
 
 Lean 4 verification accompanying the manuscript *Finding the sink of an acyclic
 unique sink orientation takes superpolynomial time* by Júlia Baligács, Yann
@@ -22,15 +22,15 @@ manuscript.**
 ## Start here
 
 1. The headline statement is
-   [`SuperpolyUSO/PaperMainTheorem.lean`](SuperpolyUSO/PaperMainTheorem.lean).
+   [`USOsuperpolynomial/PaperMainTheorem.lean`](USOsuperpolynomial/PaperMainTheorem.lean).
    To read it you need three definition files (154 lines):
-   [`Defs/Cube.lean`](SuperpolyUSO/Defs/Cube.lean),
-   [`Defs/Query.lean`](SuperpolyUSO/Defs/Query.lean) and
-   [`Defs/Probability.lean`](SuperpolyUSO/Defs/Probability.lean).
-2. [`SuperpolyUSO/Proofs/PaperPath.lean`](SuperpolyUSO/Proofs/PaperPath.lean)
+   [`Defs/Cube.lean`](USOsuperpolynomial/Defs/Cube.lean),
+   [`Defs/Query.lean`](USOsuperpolynomial/Defs/Query.lean) and
+   [`Defs/Probability.lean`](USOsuperpolynomial/Defs/Probability.lean).
+2. [`USOsuperpolynomial/Proofs/PaperPath.lean`](USOsuperpolynomial/Proofs/PaperPath.lean)
    shows how Theorem 2 is assembled from Theorem 3, Proposition 7 and the
    numbered lemmas.
-3. [`SuperpolyUSO/MainResults.lean`](SuperpolyUSO/MainResults.lean) is the
+3. [`USOsuperpolynomial/MainResults.lean`](USOsuperpolynomial/MainResults.lean) is the
    catalog: one documented theorem per numbered statement. The paper-to-Lean
    map is in [`docs/REVIEW.md`](docs/REVIEW.md).
 

@@ -1,15 +1,15 @@
 module
 
-public import SuperpolyUSO.Proofs.Base
-public import SuperpolyUSO.Proofs.Estimates
-public import SuperpolyUSO.Proofs.Amplify
+public import USOsuperpolynomial.Proofs.Base
+public import USOsuperpolynomial.Proofs.Estimates
+public import USOsuperpolynomial.Proofs.Amplify
 
 /-! Theorem 3 (`thm:degree`) from Proposition 7 (`amplify_samp`), as in
 Section 4: the induction over the iterations and the final estimates. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 open Real Filter
@@ -116,4 +116,4 @@ theorem degree_main (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) :
       rw [hcard]
       linarith
 
-end SuperpolyUSO
+end USOsuperpolynomial

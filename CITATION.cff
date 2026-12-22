@@ -3,7 +3,7 @@ message: >-
   If you use this formalization, please cite it as below, together with the
   paper it accompanies.
 type: software
-title: "SuperpolyUSO: a Lean 4 verification of sink-finding lower bounds for acyclic unique sink orientations"
+title: "USOsuperpolynomial: a Lean 4 verification of sink-finding lower bounds for acyclic unique sink orientations"
 authors:
   - family-names: "Baligács"
     given-names: "Júlia"

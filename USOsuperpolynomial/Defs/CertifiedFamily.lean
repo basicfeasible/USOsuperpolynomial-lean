@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Defs.Cube
+public import USOsuperpolynomial.Defs.Cube
 
 /-!
 # The certified face-replacement family
@@ -30,7 +30,7 @@ definitions around it)
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -125,4 +125,4 @@ def IsUSOOn (I : Finset ι) (s : Outmap ι) : Prop :=
   ∀ (D : Finset ι) (v : Vertex ι),
     ∃! x, (∀ i, i ∈ D ∨ i ∉ I → x i = v i) ∧ ∀ i, i ∉ D → s x i = false
 
-end SuperpolyUSO
+end USOsuperpolynomial

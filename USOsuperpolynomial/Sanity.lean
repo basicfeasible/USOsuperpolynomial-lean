@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.MainResults
+public import USOsuperpolynomial.MainResults
 
 /-!
 # Non-vacuity examples
@@ -14,7 +14,7 @@ exhibited (this needs `n ≥ 64`).
 
 @[expose] public section
 
-namespace SuperpolyUSO.Sanity
+namespace USOsuperpolynomial.Sanity
 
 /-- The family is inhabited on every coordinate set, and its members are acyclic
 USOs: the uniform orientation of the 3-cube toward `110`. -/
@@ -62,4 +62,4 @@ example {ι : Type} [DecidableEq ι] [Fintype ι] (n : ℕ) (hn : 1 ≤ n) (I : 
         (1 / 4 * I.card - 2 * Real.sqrt n) :=
   ⟨_, base_hard I n hn⟩
 
-end SuperpolyUSO.Sanity
+end USOsuperpolynomial.Sanity

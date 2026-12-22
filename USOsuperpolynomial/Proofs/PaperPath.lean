@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Proofs.Sink
+public import USOsuperpolynomial.Proofs.Sink
 
 /-!
 # The paper's proof structure
@@ -42,7 +42,7 @@ The headline theorem is assembled the way the paper does it.
 
 @[expose] public section
 
-namespace SuperpolyUSO.PaperPath
+namespace USOsuperpolynomial.PaperPath
 
 open scoped ENNReal
 open Real
@@ -76,4 +76,4 @@ theorem proposition7 {ι : Type} [DecidableEq ι] [Fintype ι] (p : Params) (hp 
       (p.a * I.card / 8 - 2 * Real.sqrt p.n) :=
   amplify_samp p hp q pr hpr H hH I hIn
 
-end SuperpolyUSO.PaperPath
+end USOsuperpolynomial.PaperPath

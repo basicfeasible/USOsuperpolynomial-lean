@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Proofs.Basic
+public import USOsuperpolynomial.Proofs.Basic
 
 /-! Invariants of the certified face-replacement family: every member of `R(I)`
 ignores the coordinates outside `I`, has a symmetric certificate, satisfies the
@@ -8,7 +8,7 @@ Szabó–Welzl pair condition on `I` (hence is a USO of `Q_I`) and is acyclic. -
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -287,4 +287,4 @@ theorem isUSOOn_univ_iff [Fintype ι] (s : Outmap ι) : IsUSOOn Finset.univ s �
       rw [this]
     · simpa [InFace] using h2 D v
 
-end SuperpolyUSO
+end USOsuperpolynomial

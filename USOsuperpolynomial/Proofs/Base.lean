@@ -1,9 +1,9 @@
 module
 
-public import SuperpolyUSO.Proofs.Prob
-public import SuperpolyUSO.Proofs.Family
-public import SuperpolyUSO.Defs.Hardness
-public import SuperpolyUSO.Proofs.Estimates
+public import USOsuperpolynomial.Proofs.Prob
+public import USOsuperpolynomial.Proofs.Family
+public import USOsuperpolynomial.Defs.Hardness
+public import USOsuperpolynomial.Proofs.Estimates
 
 /-! Base case of the induction in the proof of Theorem 3 (Section 4): the
 uniform USO toward a uniformly random vertex, with every edge certified, is
@@ -13,7 +13,7 @@ edges is proved by counting (`base_count`, `base_const`). -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 open Real
@@ -131,4 +131,4 @@ theorem base_hard (I : Finset ι) (n : ℕ) (hn : 1 ≤ n) :
         _ ≤ exp (-((quarterRoot n : ℝ) / 12)) := exp_le_exp.2 (by linarith)
         _ ≤ (n : ℝ) * exp (-((quarterRoot n : ℝ) / 12)) := le_mul_of_one_le_left hexp0 hn1
 
-end SuperpolyUSO
+end USOsuperpolynomial

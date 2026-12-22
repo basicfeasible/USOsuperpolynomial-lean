@@ -20,7 +20,7 @@ public import Mathlib
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -66,4 +66,4 @@ def Step (s : Outmap ι) (x y : Vertex ι) : Prop := ∃ i, s x i = true ∧ y =
 /-- The orientation is acyclic: no directed cycle (paper: Sections 1 and 2). -/
 def IsAcyclic (s : Outmap ι) : Prop := ∀ x, ¬ Relation.TransGen (Step s) x x
 
-end SuperpolyUSO
+end USOsuperpolynomial

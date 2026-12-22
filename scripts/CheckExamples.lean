@@ -1,4 +1,4 @@
-import SuperpolyUSO
+import USOsuperpolynomial
 
 /-!
 Run with `lake env lean scripts/CheckExamples.lean`.
@@ -8,7 +8,7 @@ Smoke tests on concrete instances for conventions that are easy to get wrong
 regressions, not proofs of any paper statement.
 -/
 
-open SuperpolyUSO
+open USOsuperpolynomial
 
 /-- `110`, `00·` etc. as vertices of the 3-cube; coordinate 1 of the paper is index 0. -/
 abbrev vtx (a b c : Bool) : Vertex (Fin 3) := ![a, b, c]

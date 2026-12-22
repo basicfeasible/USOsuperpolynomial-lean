@@ -1,4 +1,4 @@
-import SuperpolyUSO
+import USOsuperpolynomial
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -27,9 +27,9 @@ run_cmd do
   for (decl, _) in env.constants do
     if let some index := env.getModuleIdxFor? decl then
       let owner := env.header.moduleNames[index]!
-      if owner.toString.startsWith "SuperpolyUSO." || owner == `SuperpolyUSO then
+      if owner.toString.startsWith "USOsuperpolynomial." || owner == `USOsuperpolynomial then
         auditDecl decl
         checked := checked + 1
   unless checked > 0 do
-    throwError "No project declarations found; import SuperpolyUSO before auditing"
+    throwError "No project declarations found; import USOsuperpolynomial before auditing"
   logInfo m!"Axiom audit passed for all {checked} imported project declarations"

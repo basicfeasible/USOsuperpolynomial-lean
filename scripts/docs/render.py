@@ -3,7 +3,7 @@
 Run from the repository root: python3 scripts/docs/render.py"""
 import re, hashlib, os
 def line_of(module, name):
-    path = f'SuperpolyUSO/{module}.lean'
+    path = f'USOsuperpolynomial/{module}.lean'
     for k, l in enumerate(open(path), 1):
         if re.match(rf'theorem {re.escape(name)}\b', l):
             return k
@@ -16,9 +16,9 @@ for src, dst, pre in [('README.md','README.md',''), ('REVIEW.md','docs/REVIEW.md
     s = open('scripts/docs/'+src).read()
     s = s.replace('{{ALIGN}}', align)
     s = re.sub(r'\{\{L:(\w+):(\w+)\}\}',
-               lambda m: f'{pre}SuperpolyUSO/{m.group(1)}.lean#L{line_of(m.group(1), m.group(2))}', s)
-    s = re.sub(r'\{\{WC:(\w+)\}\}', lambda m: str(wc(f'SuperpolyUSO/Defs/{m.group(1)}.lean')), s)
-    s = s.replace('{{DEFS3}}', str(sum(wc(f'SuperpolyUSO/Defs/{f}.lean') for f in ['Cube','Query','Probability'])))
+               lambda m: f'{pre}USOsuperpolynomial/{m.group(1)}.lean#L{line_of(m.group(1), m.group(2))}', s)
+    s = re.sub(r'\{\{WC:(\w+)\}\}', lambda m: str(wc(f'USOsuperpolynomial/Defs/{m.group(1)}.lean')), s)
+    s = s.replace('{{DEFS3}}', str(sum(wc(f'USOsuperpolynomial/Defs/{f}.lean') for f in ['Cube','Query','Probability'])))
     if sha: s = s.replace('{{SHA}}', sha)
     assert '{{' not in s, (src, re.findall(r'\{\{.*?\}\}', s))
     open(dst,'w').write(s)

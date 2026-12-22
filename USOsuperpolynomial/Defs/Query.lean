@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Defs.Cube
+public import USOsuperpolynomial.Defs.Cube
 
 /-!
 # The vertex query model
@@ -23,7 +23,7 @@ public import SuperpolyUSO.Defs.Cube
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -46,4 +46,4 @@ sink query itself; `⊤` if it never queries a sink. -/
 noncomputable def sinkTime (S : Strategy ι) (s : Outmap ι) : ℕ∞ :=
   ⨅ t ∈ {t : ℕ | IsSink s (query S s t)}, ((t + 1 : ℕ) : ℕ∞)
 
-end SuperpolyUSO
+end USOsuperpolynomial

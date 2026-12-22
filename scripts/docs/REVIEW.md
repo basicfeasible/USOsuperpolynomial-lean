@@ -67,14 +67,14 @@ follows the prose proof line by line.
 |---|---|---|
 | Theorem 2 (`thm:main`) | [`Paper.main_theorem`]({{L:PaperMainTheorem:main_theorem}}), [`sink_query_omega`]({{L:MainResults:sink_query_omega}}), [`sink_query`]({{L:MainResults:sink_query}}) | There are `c > 0` and `n₀` with expected number of queries at least `exp(c (log n)²)` for `n ≥ n₀`; explicit form `exp((log n)²/30)/2`. |
 | Theorem 3 (`thm:degree`) | [`degree`]({{L:MainResults:degree}}) | For `0 ≤ θ < 1` and `n ≥ n₀`: a distribution on acyclic USOs such that every deterministic algorithm queries a vertex of outdegree at most `n^θ` within its first `exp((1-θ)/30 · (log n)²)` queries with probability at most `exp(-(log n)²)`. |
-| Definition 4 (`def:family`) | [`CFR`](../SuperpolyUSO/Defs/CertifiedFamily.lean), [`cfr_supported`]({{L:MainResults:cfr_supported}}), [`cfr_cert_symm`]({{L:MainResults:cfr_cert_symm}}) | The inductive family; well-definedness of the ambient-coordinate encoding. |
+| Definition 4 (`def:family`) | [`CFR`](../USOsuperpolynomial/Defs/CertifiedFamily.lean), [`cfr_supported`]({{L:MainResults:cfr_supported}}), [`cfr_cert_symm`]({{L:MainResults:cfr_cert_symm}}) | The inductive family; well-definedness of the ambient-coordinate encoding. |
 | Paragraph after Definition 4 | [`cfr_isUSOOn`]({{L:MainResults:cfr_isUSOOn}}), [`cfr_acyclic`]({{L:MainResults:cfr_acyclic}}), [`isUSOOn_univ`]({{L:MainResults:isUSOOn_univ}}) | Every member of `R(I)` is an acyclic USO of `Q_I`. Proved, not assumed. |
 | Observation 5 (`obs:extend`) | [`extend_mem`]({{L:MainResults:extend_mem}}) | The extension by a set `J` of coordinates towards `v` is in `R(I ∪ J)`. |
 | Lemma 6 (`lem:place-faces`) | [`place_faces`]({{L:MainResults:place_faces}}) | Both properties, for a list of faces through `v`. |
 | Proposition 7 (`lem:amplify`) | [`amplify`]({{L:MainResults:amplify}}) | `(q, p, ad - 2√n)`-hard for all sizes `1 ≤ d ≤ n` implies `(mq, n²p, ad/8 - 2√n)`-hard, for `n ≥ 3`, `m = ⌊n^{1/4}⌋`, `a ∈ (0,1]`, `1/a ∈ ℕ`, `q n e^{-m/12} ≤ p`. |
-| Definition 8, Algorithm 1 | [`Tree`, `Tree.Valid`, `Tree.pair`](../SuperpolyUSO/Defs/Construction.lean) | Outcomes of the coordinate tree and of `SampleUSO`; the certified USO `B_u`. |
+| Definition 8, Algorithm 1 | [`Tree`, `Tree.Valid`, `Tree.pair`](../USOsuperpolynomial/Defs/Construction.lean) | Outcomes of the coordinate tree and of `SampleUSO`; the certified USO `B_u`. |
 | Observation 9 (`obs:well-defined`) | [`construct_mem`]({{L:MainResults:construct_mem}}) | `B_u ∈ R(I^u)` for every valid outcome. |
-| Definition 10 (`def:route-tree`) | [`Tree.next`, `Tree.routeNode`, `Tree.routeLength`](../SuperpolyUSO/Defs/Construction.lean) | Route of a vertex and its length. |
+| Definition 10 (`def:route-tree`) | [`Tree.next`, `Tree.routeNode`, `Tree.routeLength`](../USOsuperpolynomial/Defs/Construction.lean) | Route of a vertex and its length. |
 | Lemma 11 (`lem:node-pair`) | [`node_pair_far`]({{L:MainResults:node_pair_far}}), [`node_pair_close`]({{L:MainResults:node_pair_close}}), [`route_answer`]({{L:MainResults:route_answer}}), [`route_answer_node`]({{L:MainResults:route_answer_node}}) | Statements 1 and 2; the last two sentences (the answer depends only on the random choices along the route). |
 | Lemma 12 (`lem:route-tree`) | [`route_tree`]({{L:MainResults:route_tree}}), [`route_short`]({{L:MainResults:route_short}}) | The inequality along the route; more than `ad/8 - 2√n` certified outgoing edges if the route is shorter than `m`. |
 | Lemma 13 (`lem:amp-reaching-depth`) | [`deep_queries`]({{L:MainResults:deep_queries}}) | Probability at most `2p(1+mn)` of a query with route of length `m` among the first `mq` queries. |
@@ -165,7 +165,7 @@ in `Proofs/Amplify.lean`, with `Proofs/Sampling.lean` and `Proofs/Player.lean`.
 
 | Command | Purpose |
 |---|---|
-| `lake build` | Compiles every module (all are imported from `SuperpolyUSO.lean`). |
+| `lake build` | Compiles every module (all are imported from `USOsuperpolynomial.lean`). |
 | `grep` for `sorry` | No `sorry` in the sources. |
 | `lake env lean scripts/CheckAxioms.lean` | Every declaration owned by a project module uses only `propext`, `Classical.choice`, `Quot.sound`. |
 | `lake env lean scripts/CheckPaperPath.lean` | (a) The dependencies in the table above occur in the proof terms. (b) The type of `Paper.main_theorem` reaches only `Defs/Cube`, `Defs/Query`, `Defs/Probability`. |

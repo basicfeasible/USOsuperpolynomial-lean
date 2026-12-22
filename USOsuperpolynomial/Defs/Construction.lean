@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Defs.CertifiedFamily
+public import USOsuperpolynomial.Defs.CertifiedFamily
 
 /-!
 # The coordinate tree, `SampleUSO`, and routes
@@ -36,7 +36,7 @@ the distribution of the outcome is defined in `Proofs/Amplify.lean` (`sampT`).
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -182,4 +182,4 @@ def SameChoices (p : Params) (x : Vertex ι) : ℕ → Tree ι → Tree ι → P
 
 end Tree
 
-end SuperpolyUSO
+end USOsuperpolynomial

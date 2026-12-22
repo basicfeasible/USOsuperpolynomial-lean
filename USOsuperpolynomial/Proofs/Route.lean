@@ -1,7 +1,7 @@
 module
 
-public import SuperpolyUSO.Proofs.Node
-public import SuperpolyUSO.Proofs.Estimates
+public import USOsuperpolynomial.Proofs.Node
+public import USOsuperpolynomial.Proofs.Estimates
 
 /-! The construction of Section 5 for one outcome of the random choices:
 Observation 9 (the certified USO assigned to a node is in the family),
@@ -10,7 +10,7 @@ Lemma 11 (`lem:node-pair`, the certified USO at a non-leaf node) and Lemma 12
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -574,4 +574,4 @@ theorem route_short (p : Params) (hp : p.Good) (T : Tree ι) (I₀ : Finset ι)
 
 end Tree
 
-end SuperpolyUSO
+end USOsuperpolynomial

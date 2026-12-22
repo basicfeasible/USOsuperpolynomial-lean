@@ -1,6 +1,6 @@
 module
 
-public import SuperpolyUSO.Proofs.Family
+public import USOsuperpolynomial.Proofs.Family
 
 /-! Lemma 5 (placing faces while preserving query answers).
 
@@ -11,7 +11,7 @@ certification. -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -302,4 +302,4 @@ theorem place_faces_strong {I : Finset ι} (v : Vertex ι) (Ds : List (Finset ι
       obtain ⟨c2, o2⟩ := r4 x i c1 (by rw [head_congr o1]; exact hh)
       exact ⟨c2, o2.trans o1⟩
 
-end SuperpolyUSO
+end USOsuperpolynomial

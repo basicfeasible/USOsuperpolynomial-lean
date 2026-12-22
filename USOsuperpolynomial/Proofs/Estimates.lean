@@ -1,13 +1,13 @@
 module
 
-public import SuperpolyUSO.Defs.Construction
+public import USOsuperpolynomial.Defs.Construction
 
 /-! Numerical estimates for the proof of Theorem 3 (Section 4): everything that
 the paper asserts "for sufficiently large `n`". -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open Real Filter Topology
 
@@ -203,4 +203,4 @@ theorem budget {θ : ℝ} (h1 : θ < 1) {n : ℕ} (hn : 1 ≤ n)
     _ ≤ (quarterRoot n : ℝ) ^ (levels θ n) :=
         pow_le_pow_left₀ (rpow_nonneg hnpos.le _) h5 _
 
-end SuperpolyUSO
+end USOsuperpolynomial

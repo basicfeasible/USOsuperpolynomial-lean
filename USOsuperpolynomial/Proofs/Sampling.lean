@@ -1,7 +1,7 @@
 module
 
-public import SuperpolyUSO.Proofs.Prob
-public import SuperpolyUSO.Defs.Cube
+public import USOsuperpolynomial.Proofs.Prob
+public import USOsuperpolynomial.Defs.Cube
 
 /-! Random blocks for Lemma 6: the blocks drawn one after another on line 6 of
 the pseudocode (`seqBlocks`), the fact that each of them is a uniformly random
@@ -11,7 +11,7 @@ vertex disagrees with a uniformly random target (`block_prob`). -/
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open Finset
 open scoped ENNReal
@@ -430,4 +430,4 @@ theorem block_prob (I : Finset ι) (ℓ g j : ℕ) (hj : j < g) (hg : g * ℓ �
               exact subset_exp I W hW ℓ m hI hℓ hμ
           _ = _ := by rw [← Real.exp_nat_mul, hexp]; ring)
 
-end SuperpolyUSO
+end USOsuperpolynomial

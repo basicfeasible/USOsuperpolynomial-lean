@@ -17,7 +17,7 @@ definition of hard distributions in Section 4)
 
 @[expose] public section
 
-namespace SuperpolyUSO
+namespace USOsuperpolynomial
 
 open scoped ENNReal
 
@@ -33,4 +33,4 @@ noncomputable def Expect (μ : PMF α) (f : α → ℝ≥0∞) : ℝ≥0∞ := �
 noncomputable def indep (μ : PMF α) (ν : PMF β) : PMF (α × β) :=
   μ.bind fun a => ν.map fun b => (a, b)
 
-end SuperpolyUSO
+end USOsuperpolynomial
