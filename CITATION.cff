@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite it as below, together with the
+  paper it accompanies.
+type: software
+title: "SuperpolyUSO: a Lean 4 verification of sink-finding lower bounds for acyclic unique sink orientations"
+authors:
+  - family-names: "Baligács"
+    given-names: "Júlia"
+  - family-names: "Disser"
+    given-names: "Yann"
+  - family-names: "Mosis"
+    given-names: "Nils"
+repository-code: "https://github.com/basicfeasible/USOsuperpolynomial-lean"
+version: 0.1.0
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Finding the sink of an acyclic unique sink orientation takes superpolynomial time"
+  authors:
+    - family-names: "Baligács"
+      given-names: "Júlia"
+    - family-names: "Disser"
+      given-names: "Yann"
+    - family-names: "Mosis"
+      given-names: "Nils"
+  year: 2026
